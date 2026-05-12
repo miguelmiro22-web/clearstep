@@ -1,0 +1,57 @@
+﻿@model List<ClearStep.Models.LogEntry>
+@{
+    Layout = "_AdminSidebar";
+    ViewData["Title"] = "Activity Logs";
+    ViewBag.UserSession = new ClearStep.Models.UserSession { FullName = "Administrator", Role = "admin" };
+}
+
+<style>
+    .logs-list {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        padding: 20px;
+        list-style: none;
+    }
+
+        .logs-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eef2f6;
+            display: flex;
+            justify-content: space-between;
+        }
+
+            .logs-list li:last-child {
+                border-bottom: none;
+            }
+
+    .log-time {
+        font-size: 14px;
+        color: #5d6c7e;
+        min-width: 160px;
+    }
+
+    .log-action {
+        font-weight: 500;
+    }
+</style>
+
+<h2 style="font-size:24px; margin-bottom:5px;">Activity Logs</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">Recent administrative actions</p>
+
+@if (Model.Any())
+{
+    <ul class="logs-list">
+        @foreach (var log in Model)
+        {
+            <li>
+                <span class="log-time">@log.Timestamp.ToString("MMM dd, yyyy HH:mm")</span>
+                <span class="log-action">@log.Action</span>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No activity logs found.</p>
+}

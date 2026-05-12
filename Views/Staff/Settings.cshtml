@@ -1,0 +1,61 @@
+@model ClearStep.Models.StaffSettingsViewModel
+@{
+    Layout = "_StaffSidebar";
+    ViewData["Title"] = "Settings";
+    ViewBag.UserSession = Model.User;
+}
+
+<h2 style="font-size:24px; margin-bottom:5px;">Settings</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">Update your profile and password</p>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div style="background:@(Model.SuccessMessage.StartsWith("Error") ? "#f8d7da" : "#d4edda"); color:@(Model.SuccessMessage.StartsWith("Error") ? "#721c24" : "#155724"); padding:12px; border-radius:8px; margin-bottom:20px;">
+        @Model.SuccessMessage
+    </div>
+}
+
+<div style="display:flex; gap:30px; flex-wrap:wrap;">
+    <div style="flex:1; min-width:300px; background:white; padding:20px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+        <h3 style="margin-bottom:15px;">Profile</h3>
+        <form method="post" enctype="multipart/form-data">
+            <div style="display:flex; gap:10px; margin-bottom:15px;">
+                <input name="FirstName" placeholder="First Name" value="@Model.FirstName" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" required />
+                <input name="MiddleName" placeholder="Middle Name" value="@Model.MiddleName" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" />
+                <input name="LastName" placeholder="Last Name" value="@Model.LastName" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" required />
+            </div>
+
+            <label style="display:block; margin-bottom:6px; font-weight:500;">Email</label>
+            <input name="Email" value="@Model.Email" style="width:100%; padding:10px; border:1px solid #dce3e8; border-radius:8px; margin-bottom:15px;" readonly />
+
+            <label style="display:block; margin-bottom:6px; font-weight:500;">Department</label>
+            <input value="@Model.Department" style="width:100%; padding:10px; border:1px solid #dce3e8; border-radius:8px; margin-bottom:15px;" readonly />
+
+            <div style="display:flex; gap:15px; margin-bottom:20px;">
+                <label><input type="checkbox" name="NotifyOnCleared" @(Model.NotifyOnCleared ? "checked" : "") /> Notify on cleared</label>
+                <label><input type="checkbox" name="DailySummary" @(Model.DailySummary ? "checked" : "") /> Daily summary</label>
+                <label><input type="checkbox" name="SmsAlerts" @(Model.SmsAlerts ? "checked" : "") /> SMS alerts</label>
+            </div>
+
+            <!-- Profile Picture Upload -->
+            <label style="display:block; margin-bottom:6px; font-weight:500;">Profile Picture</label>
+            <input type="file" name="profilePicture" accept="image/*" style="margin-bottom:15px;" />
+            @if (!string.IsNullOrEmpty(Model.User.ProfilePicture))
+            {
+                <div style="margin-bottom:15px;">
+                    <img src="~/uploads/@Model.User.ProfilePicture" style="width:80px; height:80px; border-radius:50%; object-fit:cover;" />
+                </div>
+            }
+
+            <h3 style="margin:20px 0 10px;">Change Password</h3>
+            <label style="display:block; margin-bottom:6px;">Current Password</label>
+            <input type="password" name="CurrentPassword" style="width:100%; padding:10px; border:1px solid #dce3e8; border-radius:8px; margin-bottom:15px;" />
+            <label style="display:block; margin-bottom:6px;">New Password</label>
+            <input type="password" name="NewPassword" style="width:100%; padding:10px; border:1px solid #dce3e8; border-radius:8px; margin-bottom:15px;" />
+            <label style="display:block; margin-bottom:6px;">Confirm New Password</label>
+            <input type="password" name="ConfirmNewPassword" style="width:100%; padding:10px; border:1px solid #dce3e8; border-radius:8px; margin-bottom:15px;" />
+
+            <button type="submit" style="background:#0984e3; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:600;">Save Changes</button>
+        </form>
+    </div>
+</div>

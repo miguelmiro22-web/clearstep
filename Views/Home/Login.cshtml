@@ -1,0 +1,82 @@
+@model ClearStep.Models.LoginViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-page">
+    <div class="login-left">
+        <div class="brand">
+            <img src="~/images/clearstep.png" alt="ClearStep" style="height: 40px; margin-right: 10px;" />
+            <div>
+                <div class="brand-name" style="color:#e8edf3;font-weight:600;">ClearStep</div>
+                <div class="brand-sub" style="color:#7a8fa6;font-size:11px;">University Portal</div>
+            </div>
+        </div>
+        <h1 class="hero-title">Student Clearance Portal</h1>
+        <p class="hero-desc">A centralized system for managing student clearance across all university departments.</p>
+        <ul class="login-steps">
+            <li><div class="step-num">1</div><div><div class="step-title">Sign in</div><div class="step-desc">Use your student or employee ID</div></div></li>
+            <li><div class="step-num">2</div><div><div class="step-title">Track clearance</div><div class="step-desc">Real-time status per department</div></div></li>
+            <li><div class="step-num">3</div><div><div class="step-title">Get cleared</div><div class="step-desc">All approvals done — clearance complete</div></div></li>
+        </ul>
+    </div>
+
+    <div class="login-right">
+        <div class="login-card">
+            <h2 class="login-title">Welcome</h2>
+            <p class="login-sub">Sign in to your account</p>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+
+            <form method="post" action="/Home/Login">
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select name="Role" id="roleSelect" class="form-control" style="padding:10px; border:1px solid #dce3e8; border-radius:8px;" onchange="updateLabel()">
+                        <option value="student" selected="@(Model.Role == "student")">Student</option>
+                        <option value="staff" selected="@(Model.Role == "staff")">Staff</option>
+                        <option value="admin" selected="@(Model.Role == "admin")">Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="idFieldLabel">
+                        @(Model.Role == "student" ? "Student ID" : Model.Role == "staff" ? "Staff ID" : "Admin ID")
+                    </label>
+                    <input type="text" class="form-control @(Model.ErrorMessage != null ? "is-invalid" : "")"
+                           name="UserId" value="@Model.UserId" placeholder="" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control @(Model.ErrorMessage != null ? "is-invalid" : "")"
+                           name="Password" />
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-login">Sign in</button>
+            </form>
+
+            <p class="login-help">Need help? Contact registrar's office.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: #f1f4f8;
+    }
+</style>
+
+<script>
+    function updateLabel() {
+        var role = document.getElementById('roleSelect').value;
+        var label = document.getElementById('idFieldLabel');
+        if (role === 'student') label.textContent = 'Student ID';
+        else if (role === 'staff') label.textContent = 'Staff ID';
+        else if (role === 'admin') label.textContent = 'Admin ID';
+    }
+</script>

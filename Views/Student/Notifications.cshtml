@@ -1,0 +1,29 @@
+@model ClearStep.Models.NotificationsViewModel
+@{
+    Layout = "_StudentSidebar";
+    ViewData["Title"] = "Notifications";
+    ViewBag.UserSession = Model.User;
+}
+
+<h2 style="font-size:24px; margin-bottom:5px;">Notifications</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">Stay updated with your clearance status</p>
+
+@if (Model.Notifications.Any())
+{
+    <div style="background:white; border-radius:12px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+        @foreach (var n in Model.Notifications)
+        {
+            <div style="display:flex; align-items:flex-start; padding:12px 0; border-bottom:1px solid #eef2f6; gap:12px;">
+                <div style="font-size:20px;">@n.Icon</div>
+                <div style="flex:1;">
+                    <div style="font-weight:600;">@n.Title</div>
+                    <div style="color:#7a8fa6; font-size:13px; margin-top:4px;">@n.TimeAgo</div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p style="color:#7a8fa6;">No new notifications.</p>
+}

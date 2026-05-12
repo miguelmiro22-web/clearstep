@@ -1,0 +1,71 @@
+﻿@model ClearStep.Models.ManageStudentsAdminViewModel
+@{
+    Layout = "_AdminSidebar";
+    ViewData["Title"] = "Manage Students";
+    ViewBag.UserSession = new ClearStep.Models.UserSession { FullName = "Administrator", Role = "admin" };
+}
+
+<h2 style="font-size:24px; margin-bottom:5px;">Manage Students</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">Add or remove student accounts</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div style="background:#f8d7da; color:#721c24; padding:12px; border-radius:8px; margin-bottom:20px;">@Model.ErrorMessage</div>
+}
+
+<table style="width:100%; border-collapse:collapse; background:white; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.05); margin-bottom:30px;">
+    <thead style="background:#f7f9fc; text-align:left;">
+        <tr>
+            <th style="padding:12px 16px; font-size:12px; text-transform:uppercase; color:#5d6c7e;">Student ID</th>
+            <th style="padding:12px 16px; font-size:12px; text-transform:uppercase; color:#5d6c7e;">Full Name</th>
+            <th style="padding:12px 16px; font-size:12px; text-transform:uppercase; color:#5d6c7e;">Course & Year</th>
+            <th style="padding:12px 16px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Students)
+        {
+            <tr style="border-bottom:1px solid #eef2f6;">
+                <td style="padding:12px 16px;">@s.StudentId</td>
+                <td style="padding:12px 16px;">@s.Name</td>
+                <td style="padding:12px 16px;">@s.CourseYear</td>
+                <td style="padding:12px 16px; display:flex; gap:8px;">
+                    <a href="/Admin/EditStudent/@s.StudentId" style="background:#0984e3; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:500;">Edit</a>
+                    <form method="post" action="/Admin/RemoveStudent" style="display:inline">
+                        <input type="hidden" name="studentId" value="@s.StudentId" />
+                        <button type="submit" style="background:#ffeaea; border:none; color:#d63031; padding:6px 12px; border-radius:6px; font-weight:500; cursor:pointer;">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3 style="margin-bottom:15px;">Add New Student</h3>
+<div style="background:white; border-radius:12px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.05); max-width:600px;">
+    <form method="post" action="/Admin/AddStudent">
+        <input name="StudentId" value="@Model.SuggestedStudentId" style="width:100%; padding:10px; border:1px solid #dce3e8; border-radius:8px; margin-bottom:12px;" required />
+        <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <input name="FirstName" placeholder="First Name" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" required />
+            <input name="MiddleName" placeholder="Middle Name (optional)" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" />
+            <input name="LastName" placeholder="Last Name" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" required />
+        </div>
+        <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <select name="Course" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" required>
+                <option value="">-- Select Course --</option>
+                @foreach (var c in Model.CourseOptions)
+                {
+                    <option value="@c">@c</option>
+                }
+            </select>
+            <select name="Year" style="flex:1; padding:10px; border:1px solid #dce3e8; border-radius:8px;" required>
+                <option value="">-- Select Year --</option>
+                @foreach (var y in Model.YearOptions)
+                {
+                    <option value="@y">@y</option>
+                }
+            </select>
+        </div>
+        <button type="submit" style="background:#0984e3; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:600;">Add Student</button>
+    </form>
+</div>

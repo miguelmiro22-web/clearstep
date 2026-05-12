@@ -1,0 +1,139 @@
+﻿@model ClearStep.Models.StudentEditViewModel
+@{
+    Layout = "_AdminSidebar";
+    ViewData["Title"] = "Edit Student";
+    ViewBag.UserSession = new ClearStep.Models.UserSession { FullName = "Administrator", Role = "admin" };
+}
+
+<style>
+    .edit-student-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        padding: 30px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .form-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 calc(33.333% - 14px);
+        min-width: 180px;
+    }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: #1e2a3a;
+    }
+
+    .form-input, .form-select {
+        padding: 10px 12px;
+        border: 1px solid #dce3e8;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .form-input[readonly] {
+            background: #f7f9fc;
+        }
+
+    .save-btn {
+        background: #0984e3;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 15px;
+    }
+
+    /* Stack all fields vertically on smaller screens */
+    @@media (max-width: 768px) {
+        .edit-student-container {
+            padding: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .form-group {
+            min-width: 100%;
+        }
+    }
+</style>
+
+<h2 style="font-size:24px; margin-bottom:5px;">Edit Student</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">Update student details</p>
+
+<div class="edit-student-container">
+    <form method="post" action="/Admin/UpdateStudent">
+        <input type="hidden" name="StudentId" value="@Model.StudentId" />
+
+        <!-- Student ID (read‑only) -->
+        <div class="form-group full-width" style="margin-bottom: 10px;">
+            <label class="form-label">Student ID</label>
+            <input value="@Model.StudentId" class="form-input" readonly />
+        </div>
+
+        <!-- Name fields row -->
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input name="FirstName" value="@Model.FirstName" class="form-input" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Middle Name</label>
+                <input name="MiddleName" value="@Model.MiddleName" class="form-input" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input name="LastName" value="@Model.LastName" class="form-input" required />
+            </div>
+        </div>
+
+        <!-- Course and Year row (two columns) -->
+        <div class="form-grid" style="margin-top: 10px;">
+            <div class="form-group" style="flex: 1 1 calc(50% - 10px); min-width: 180px;">
+                <label class="form-label">Course</label>
+                <select name="Course" class="form-select" required>
+                    @foreach (var c in Model.CourseOptions)
+                    {
+                        <option value="@c" selected="@(c == Model.Course ? "selected" : null)">@c</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1 1 calc(50% - 10px); min-width: 180px;">
+                <label class="form-label">Year</label>
+                <select name="Year" class="form-select" required>
+                    @foreach (var y in Model.YearOptions)
+                    {
+                        <option value="@y" selected="@(y == Model.Year ? "selected" : null)">@y</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="save-btn">Save Changes</button>
+    </form>
+</div>

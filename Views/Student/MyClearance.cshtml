@@ -1,0 +1,41 @@
+@model ClearStep.Models.MyClearanceViewModel
+@{
+    Layout = "_StudentSidebar";
+    ViewData["Title"] = "My Clearance";
+    ViewBag.UserSession = Model.User;
+}
+
+<h2 style="font-size:24px; margin-bottom:5px;">My Clearance</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">Detailed status of each department</p>
+
+<div style="background:#e7f3ff; padding:15px; border-radius:8px; margin-bottom:20px; color:#0b3d6b;">
+    <strong>Next Steps:</strong> @Model.NextSteps
+</div>
+
+<div style="background:white; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05); overflow:hidden;">
+    <table style="width:100%; border-collapse:collapse;">
+        <thead style="background:#f7f9fc; text-align:left;">
+            <tr>
+                <th style="padding:12px 16px; font-size:13px; color:#5d6c7e;">Department</th>
+                <th style="padding:12px 16px; font-size:13px; color:#5d6c7e;">Staff</th>
+                <th style="padding:12px 16px; font-size:13px; color:#5d6c7e;">Status</th>
+                <th style="padding:12px 16px; font-size:13px; color:#5d6c7e;">Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.Clearances)
+            {
+                <tr style="border-bottom:1px solid #eef2f6;">
+                    <td style="padding:12px 16px;">@c.Department</td>
+                    <td style="padding:12px 16px;">@c.StaffInCharge</td>
+                    <td style="padding:12px 16px;">
+                        <span style="background:@(c.Status == "Cleared" ? "#d4edda" : c.Status == "Pending" ? "#fff3cd" : "#f8d7da"); padding:4px 10px; border-radius:20px; font-size:13px;">
+                            @c.Status
+                        </span>
+                    </td>
+                    <td style="padding:12px 16px;">@c.Remarks</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

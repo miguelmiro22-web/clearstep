@@ -1,0 +1,36 @@
+@model ClearStep.Models.StudentDashboardViewModel
+@{
+    Layout = "_StudentSidebar";
+    ViewData["Title"] = "Dashboard";
+    ViewBag.UserSession = Model.User;
+}
+
+<h2 style="font-size:24px; margin-bottom:5px;">Student Dashboard</h2>
+<p style="color:#7a8fa6; margin-bottom:30px;">@Model.AcademicYear</p>
+
+<div style="background:white; border-radius:12px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.05); margin-bottom:20px;">
+    <div style="font-size:14px; margin-bottom:6px;">
+        Clearance progress: @Model.Cleared of @Model.TotalDepartments departments cleared
+    </div>
+    <div style="background:#e0e0e0; height:20px; border-radius:10px; overflow:hidden;">
+        <div style="background:#27ae60; height:100%; width:@(Model.ProgressPercent)%; transition: width 0.3s;"></div>
+    </div>
+    <div style="margin-top:8px; font-weight:600; font-size:18px;">@Model.ProgressPercent%</div>
+</div>
+
+<div style="display:flex; gap:20px; margin-bottom:20px;">
+    <div style="flex:1; background:white; padding:20px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05); text-align:center;">
+        <div style="font-size:24px; font-weight:600; color:#27ae60;">@Model.Cleared</div>
+        <div style="color:#7a8fa6;">Cleared</div>
+    </div>
+    <div style="flex:1; background:white; padding:20px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05); text-align:center;">
+        <div style="font-size:24px; font-weight:600; color:#e67e22;">@Model.Pending</div>
+        <div style="color:#7a8fa6;">Pending</div>
+    </div>
+    <div style="flex:1; background:white; padding:20px; border-radius:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05); text-align:center;">
+        <div style="font-size:24px; font-weight:600; color:#0984e3;">@Model.TotalDepartments</div>
+        <div style="color:#7a8fa6;">Total Departments</div>
+    </div>
+</div>
+
+<a href="/Student/MyClearance" style="display:inline-block; background:#0984e3; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:600;">View My Clearance</a>

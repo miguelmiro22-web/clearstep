@@ -1,0 +1,61 @@
+@model ClearStep.Models.ManageStudentsViewModel
+@{
+    Layout = "_StaffSidebar";
+    ViewData["Title"] = "Manage Students";
+    ViewBag.UserSession = Model.User;
+
+    var updateSuccessMsg = TempData["SuccessMessage"] as string;
+}
+@if (!string.IsNullOrEmpty(updateSuccessMsg))
+{
+    <div style="background:#d4edda; color:#155724; padding:12px; border-radius:8px; margin-bottom:20px;">@updateSuccessMsg</div>
+}
+
+<h2 style="font-size:24px; margin-bottom:5px;">Manage Students</h2>
+<p style="color:#7a8fa6; margin-bottom:25px;">@Model.User.Department clearance requests</p>
+
+<form method="get" style="margin-bottom:25px; display:flex; gap:10px;">
+    <input name="search" placeholder="Search by name or ID" value="@Model.SearchQuery" style="padding:10px; border:1px solid #dce3e8; border-radius:8px; flex:1;" />
+    <select name="filterStatus" style="padding:10px; border:1px solid #dce3e8; border-radius:8px;">
+        <option value="">All</option>
+        <option value="Cleared" selected="@(Model.FilterStatus == "Cleared")">Cleared</option>
+        <option value="Pending" selected="@(Model.FilterStatus == "Pending")">Pending</option>
+    </select>
+    <button type="submit" style="background:#0984e3; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:600;">Filter</button>
+</form>
+
+<table style="width:100%; border-collapse:collapse; background:white; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+    <thead style="background:#f7f9fc; text-align:left;">
+        <tr>
+            <th style="padding:12px 16px; text-transform:uppercase; font-size:12px; color:#5d6c7e;">Student ID</th>
+            <th style="padding:12px 16px; text-transform:uppercase; font-size:12px; color:#5d6c7e;">Name</th>
+            <th style="padding:12px 16px; text-transform:uppercase; font-size:12px; color:#5d6c7e;">Course</th>
+            <th style="padding:12px 16px; text-transform:uppercase; font-size:12px; color:#5d6c7e;">Status</th>
+            <th style="padding:12px 16px; text-transform:uppercase; font-size:12px; color:#5d6c7e;">Last Updated</th>
+            <th style="padding:12px 16px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Students)
+        {
+            <tr style="border-bottom:1px solid #eef2f6;">
+                <td style="padding:12px 16px;">@s.StudentId</td>
+                <td style="padding:12px 16px;">@s.Name</td>
+                <td style="padding:12px 16px;">@s.CourseYear</td>
+                <td style="padding:12px 16px;">@s.Status</td>
+                <td style="padding:12px 16px;">@s.LastUpdated</td>
+                <td style="padding:12px 16px;">
+                    <form method="post" action="/Staff/UpdateStatus" style="display:flex; gap:6px; align-items:center;">
+                        <input type="hidden" name="StudentId" value="@s.StudentId" />
+                        <select name="NewStatus" style="padding:6px; border:1px solid #dce3e8; border-radius:6px;">
+                            <option value="Cleared">Cleared</option>
+                            <option value="Pending" selected="@(s.Status == "Pending")">Pending</option>
+                        </select>
+                        <input type="text" name="Remarks" placeholder="Remarks" style="padding:6px; border:1px solid #dce3e8; border-radius:6px; width:120px;" />
+                        <button type="submit" style="background:#0984e3; color:white; border:none; padding:6px 12px; border-radius:6px; font-weight:600;">Update</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

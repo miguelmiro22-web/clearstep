@@ -1,0 +1,66 @@
+@{
+    var user = ViewBag.UserSession as ClearStep.Models.UserSession
+               ?? new ClearStep.Models.UserSession { FullName = "Staff", Department = "Department" };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClearStep Staff</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div style="display: flex; min-height: 100vh;">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <img src="~/images/clearstep.png" alt="ClearStep" style="height: 32px; margin-right: 8px;" />
+                <div>
+                    <div class="brand-name">ClearStep</div>
+                    <div class="brand-sub">Staff Portal</div>
+                </div>
+            </div>
+            <div class="sidebar-section-label">Main</div>
+            <nav class="sidebar-nav">
+                <a href="/Staff/Dashboard" class="nav-item @(ViewData["ActivePage"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <span class="nav-icon">⊞</span> Dashboard
+                </a>
+                <a href="/Staff/ManageStudents" class="nav-item @(ViewData["ActivePage"]?.ToString() == "ManageStudents" ? "active" : "")">
+                    <span class="nav-icon">👤</span> Manage Students
+                </a>
+                <a href="/Staff/Reports" class="nav-item @(ViewData["ActivePage"]?.ToString() == "Reports" ? "active" : "")">
+                    <span class="nav-icon">📊</span> Reports
+                </a>
+                <a href="/Staff/Settings" class="nav-item @(ViewData["ActivePage"]?.ToString() == "Settings" ? "active" : "")">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    @if (!string.IsNullOrEmpty(user.ProfilePicture))
+                    {
+                        <img src="~/uploads/@user.ProfilePicture" style="width:40px; height:40px; border-radius:50%; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        @user.FullName.Substring(0, 2).ToUpper()
+                    }
+                </div>
+                <div>
+                    <div class="user-name">@user.FullName</div>
+                    <div class="user-sub">@user.Department</div>
+                </div>
+            </div>
+            <div style="padding:15px 20px;">
+                <a href="/Home/Logout" class="nav-item" style="color:#e74c3c;">⏻ Logout</a>
+            </div>
+        </div>
+        <div class="main-content" style="flex: 1; padding: 30px;">
+            @RenderBody()
+        </div>
+    </div>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
